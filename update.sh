@@ -54,7 +54,7 @@ cp "$SRC"/worker/*.js "$DIR/worker/"
 [ -f "$SRC/worker/package.json" ] && cp "$SRC/worker/package.json" "$DIR/worker/"
 [ -d "$SRC/worker/tools" ] && cp -r "$SRC/worker/tools" "$DIR/worker/"
 for f in run-wa.sh run-tg.sh; do [ -f "$SRC/worker/$f" ] && cp "$SRC/worker/$f" "$DIR/worker/"; done
-for f in startall.sh stopall.sh install.sh; do [ -f "$SRC/$f" ] && cp "$SRC/$f" "$DIR/"; done
+for f in startall.sh stopall.sh install.sh run-moodle.sh; do [ -f "$SRC/$f" ] && cp "$SRC/$f" "$DIR/" && chmod +x "$DIR/$f"; done
 # السكربت نفسه آخر إشي (بملف جديد، عشان ما يخرب وهو شغال)
 [ -f "$SRC/update.sh" ] && cp "$SRC/update.sh" "$DIR/update.sh.new" && mv -f "$DIR/update.sh.new" "$DIR/update.sh"
 chmod +x "$DIR"/*.sh "$DIR"/worker/*.sh 2>/dev/null
